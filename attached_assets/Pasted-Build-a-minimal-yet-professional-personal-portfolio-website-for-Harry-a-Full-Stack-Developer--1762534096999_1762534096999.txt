@@ -1,0 +1,44 @@
+Build a minimal yet professional personal portfolio website for **Harry**, a **Full Stack Developer**.
+
+🔹 GENERAL DESIGN
+- Theme: dark mode portfolio with neon blue highlights.
+- Layout: type-driven design with generous whitespace and balanced composition.
+- Typography: combine a clean sans-serif (e.g., Inter, Satoshi, or DM Sans) with a modern display font for headings.
+- Subtle glowing accents (buttons, dividers, and hover states) using neon blue tones.
+- Smooth scroll, elegant fade-in animations, and responsive layout across all devices.
+
+🔹 SITE SECTIONS
+1. **About**
+   - Hero area with name “Harry” and title “Full Stack Developer”.
+   - Tagline: “Building scalable web apps with clean code and thoughtful design.”
+   - Short paragraph describing background, approach, and passion for development.
+   - Include a circular portrait placeholder.
+
+2. **Work**
+   - Display project cards in a mosaic grid layout.
+   - Each project should have a title, short description, stack tags, and a “View Project” button.
+   - Automatically generate visually cohesive hero images for each project (mock browser screens or device frames) using project tags and palette.
+   - Projects:
+     - DevTrack – Project Management App | React, Node.js, MongoDB
+     - Shoply – E-commerce Platform | Next.js, Stripe, Tailwind
+     - AI Resume Builder | OpenAI API, Flask, TypeScript
+
+3. **Contact**
+   - Simple form (name, email, message) with validation.
+   - Include social links: GitHub, LinkedIn, and Email icons.
+
+🔹 EXTRA FEATURES
+- Add a **Download One-Pager PDF** button:
+  - Generates a sleek one-page portfolio PDF including About section, project summaries, and automatically generated cover art.
+  - Keep typography minimal and modern.
+- Include a reusable Navbar, Footer, and responsive grid system.
+
+🔹 TECH STACK
+- Use **React (Vite or Next.js)** with **Tailwind CSS**.
+- Use **Framer Motion** for transitions.
+- Optionally integrate **shadcn/ui** or **Radix UI** components for consistency.
+- Optimize for performance and accessibility.
+
+🔹 OVERALL GOAL
+Deliver a dark, elegant portfolio that reflects Harry’s full-stack expertise.  
+The site should feel intentional, fast, and design-forward — showcasing code craftsmanship and aesthetic clarity.

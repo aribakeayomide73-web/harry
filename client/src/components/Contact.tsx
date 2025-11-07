@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -14,14 +16,29 @@ export default function Contact() {
   });
   const { toast } = useToast();
 
+  const contactMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      return apiRequest("POST", "/api/contact", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message sent!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    setFormData({ name: "", email: "", message: "" });
+    contactMutation.mutate(formData);
   };
 
   return (
@@ -64,6 +81,7 @@ export default function Contact() {
               }
               className="bg-card border-border focus:border-primary"
               required
+              disabled={contactMutation.isPending}
               data-testid="input-name"
             />
           </div>
@@ -78,6 +96,7 @@ export default function Contact() {
               }
               className="bg-card border-border focus:border-primary"
               required
+              disabled={contactMutation.isPending}
               data-testid="input-email"
             />
           </div>
@@ -91,6 +110,7 @@ export default function Contact() {
               }
               className="bg-card border-border focus:border-primary min-h-[150px]"
               required
+              disabled={contactMutation.isPending}
               data-testid="input-message"
             />
           </div>
@@ -99,9 +119,10 @@ export default function Contact() {
             type="submit"
             className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
             size="lg"
+            disabled={contactMutation.isPending}
             data-testid="button-submit"
           >
-            Send Message
+            {contactMutation.isPending ? "Sending..." : "Send Message"}
           </Button>
         </motion.form>
 

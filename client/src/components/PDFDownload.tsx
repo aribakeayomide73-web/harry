@@ -1,16 +1,37 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { generatePortfolioPDF } from "@/lib/pdf-generator";
 
 export default function PDFDownload() {
+  const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 
-  const handleDownload = () => {
-    console.log("Generating PDF...");
-    toast({
-      title: "PDF Generation",
-      description: "Your one-pager portfolio is being generated...",
-    });
+  const handleDownload = async () => {
+    setIsGenerating(true);
+    try {
+      toast({
+        title: "Generating PDF",
+        description: "Your portfolio is being generated...",
+      });
+      
+      await generatePortfolioPDF();
+      
+      toast({
+        title: "Success!",
+        description: "Your portfolio PDF has been downloaded.",
+      });
+    } catch (error) {
+      console.error("Error generating PDF:", error);
+      toast({
+        title: "Error",
+        description: "Failed to generate PDF. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   return (
@@ -18,11 +39,21 @@ export default function PDFDownload() {
       <Button
         onClick={handleDownload}
         size="lg"
+        disabled={isGenerating}
         className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
         data-testid="button-download-pdf"
       >
-        <Download className="mr-2 h-5 w-5" />
-        Download One-Pager
+        {isGenerating ? (
+          <>
+            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+            Generating...
+          </>
+        ) : (
+          <>
+            <Download className="mr-2 h-5 w-5" />
+            Download One-Pager
+          </>
+        )}
       </Button>
     </div>
   );

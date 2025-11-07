@@ -8,7 +8,8 @@ interface ProjectCardProps {
   title: string;
   description: string;
   stack: string[];
-  gradient: string;
+  gradient: string | null;
+  image?: string | null;
   index: number;
 }
 
@@ -17,6 +18,7 @@ export default function ProjectCard({
   description,
   stack,
   gradient,
+  image,
   index,
 }: ProjectCardProps) {
   return (
@@ -24,18 +26,27 @@ export default function ProjectCard({
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
+      transition={{ delay: (index % 9) * 0.1, duration: 0.5 }}
     >
       <Card
         className="overflow-hidden hover-elevate active-elevate-2 transition-all duration-300 group"
         data-testid={`card-project-${index}`}
       >
-        <div
-          className="aspect-[3/2] relative"
-          style={{
-            background: gradient,
-          }}
-        >
+        <div className="aspect-[3/2] relative">
+          {image ? (
+            <img 
+              src={image} 
+              alt={title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div
+              style={{
+                background: gradient || "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              }}
+              className="w-full h-full"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-card/50" />
         </div>
 
